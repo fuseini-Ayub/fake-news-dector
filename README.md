@@ -38,7 +38,13 @@ The Ghana News Detector is a sophisticated web application designed to analyze a
    pip install -r requirements.txt
    ```
 
-3. Run the application:
+3. First, train the model:
+
+   ```
+   python train_model.py
+   ```
+
+   Then run the application:
 
    ```
    python run_app.py
@@ -101,7 +107,7 @@ ghana-news-detector/
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Acknowledgments
 
@@ -110,4 +116,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Contact
 
-For questions or feedback, please reach out to [your-email@example.com](mailto:your-email@example.com).
+For questions or feedback, please reach out to [samcuxx@gmail.com](mailto:samcuxx@gmail.com).
