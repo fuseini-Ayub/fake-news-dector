@@ -6,7 +6,7 @@ An AI-powered web application for detecting fake news in Ghana, using ensemble m
 
 The Ghana News Detector is a sophisticated web application designed to analyze and verify the authenticity of Ghanaian news articles. It employs an ensemble of four advanced machine learning models to provide high-accuracy predictions on whether a given news article is real or fake.
 
-![Ghana News Detector](static/img/screenshot.png)
+![Ghana News Detector](./static/img/Screenshot.png)
 
 ## Features
 
