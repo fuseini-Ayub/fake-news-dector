@@ -28,7 +28,7 @@ The Ghana News Detector is a sophisticated web application designed to analyze a
 1. Clone the repository:
 
    ```
-   git clone https://github.com/yourusername/ghana-news-detector.git
+   git clone https://github.com/samcuxx/ghana-news-detector.git
    cd ghana-news-detector
    ```
 
