@@ -280,7 +280,7 @@ def health_check():
 
 def main():
     """Main function to run the application"""
-    print("Starting FakeNews Detector web application...")
+    print("Starting Ghana News Detector web application...")
     
     # Create models directory if it doesn't exist
     os.makedirs('models', exist_ok=True)
@@ -289,8 +289,11 @@ def main():
     if not load_model():
         print("Warning: Running with limited functionality")
     
+    # Get port from environment variable for deployment platforms
+    port = int(os.environ.get('PORT', 5000))
+    
     # Run the app
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=False, host='0.0.0.0', port=port)
 
 if __name__ == '__main__':
     main() 
