@@ -1,0 +1,427 @@
+{% extends "layout.html" %} {% set active_page = "analyze" %} {% block title
+%}Analyze Ghana News{% endblock %} {% block content %}
+<!-- Analysis Header -->
+<section class="py-5 bg-grid" style="padding-top: 120px">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <span class="badge badge-gradient mb-3">
+        <i class="fas fa-search me-2"></i>Ghana News Analysis
+      </span>
+      <h2 class="display-5 fw-bold mb-3">Analyze Ghana News Article</h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px">
+        Paste your Ghanaian news article text below and get comprehensive
+        ensemble analysis from four advanced AI models trained on Ghana news.
+      </p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="analysis-card fade-in-up">
+          <form id="analysisForm">
+            <div class="mb-4">
+              <label for="newsText" class="form-label fw-semibold">
+                Ghana News Article Text
+              </label>
+              <textarea
+                class="form-control"
+                id="newsText"
+                rows="8"
+                placeholder="Paste your Ghana news article here..."
+                required
+              ></textarea>
+              <div class="form-text mt-2">
+                <i class="fas fa-info-circle me-1"></i>
+                Minimum 50 characters required for accurate analysis
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="character-count">
+                <small class="text-muted">
+                  Characters: <span id="charCount">0</span>
+                </small>
+              </div>
+              <button type="submit" class="btn btn-primary" id="analyzeBtn">
+                <i class="fas fa-search me-2"></i>Analyze with Ghana AI Ensemble
+              </button>
+            </div>
+          </form>
+
+          <!-- Loading Spinner -->
+          <div
+            id="loadingSpinner"
+            class="text-center mt-5 py-5"
+            style="display: none"
+          >
+            <div class="loading-spinner"></div>
+            <p class="mt-4">Running Ghana news analysis...</p>
+          </div>
+
+          <!-- Results -->
+          <div id="results" class="mt-5" style="display: none">
+            <div class="result-card">
+              <div class="result-header">
+                <h4 class="mb-0">Ghana News Analysis Results</h4>
+                <span class="result-badge" id="resultBadge"></span>
+              </div>
+
+              <div class="result-body">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="metric-card">
+                      <h5>Final Prediction</h5>
+                      <p class="metric-value" id="prediction"></p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="metric-card">
+                      <h5>Ensemble Confidence</h5>
+                      <p class="metric-value" id="confidence"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="probability-bars mt-4">
+                  <div class="prob-item">
+                    <div class="d-flex justify-content-between mb-1">
+                      <span>Real Ghana News Probability</span>
+                      <span id="realProb">0%</span>
+                    </div>
+                    <div class="progress">
+                      <div
+                        class="progress-bar bg-success"
+                        id="realBar"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="prob-item mt-3">
+                    <div class="d-flex justify-content-between mb-1">
+                      <span>Fake Ghana News Probability</span>
+                      <span id="fakeProb">0%</span>
+                    </div>
+                    <div class="progress">
+                      <div
+                        class="progress-bar bg-danger"
+                        id="fakeBar"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Individual Model Results -->
+                <div
+                  class="individual-models mt-4"
+                  id="individualModels"
+                  style="display: none"
+                >
+                  <h5 class="mb-3">Individual Model Predictions</h5>
+                  <div class="row g-4" id="modelCards"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <div
+            id="errorMessage"
+            class="alert alert-danger mt-4"
+            style="display: none"
+          >
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span id="errorText"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How To Use Section -->
+<section class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <span class="badge badge-gradient mb-3">
+        <i class="fas fa-info-circle me-2"></i>Guidelines
+      </span>
+      <h2 class="display-5 fw-bold mb-3">
+        How To Use The Ghana News Analysis Tool
+      </h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px">
+        Follow these simple steps to get the most accurate results from our AI
+        ensemble system trained on Ghanaian news.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4 text-center">
+            <div
+              class="bg-gradient-primary text-white rounded-circle p-3 d-flex align-items-center justify-content-center mx-auto mb-4"
+              style="width: 70px; height: 70px"
+            >
+              <i class="fas fa-paste fa-2x"></i>
+            </div>
+            <h4 class="mb-3">Copy & Paste</h4>
+            <p class="text-muted">
+              Copy the full text of any Ghanaian news article you want to verify
+              and paste it into the analysis box.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4 text-center">
+            <div
+              class="bg-gradient-primary text-white rounded-circle p-3 d-flex align-items-center justify-content-center mx-auto mb-4"
+              style="width: 70px; height: 70px"
+            >
+              <i class="fas fa-text-height fa-2x"></i>
+            </div>
+            <h4 class="mb-3">Sufficient Text</h4>
+            <p class="text-muted">
+              Ensure the article contains at least 50 characters. Longer
+              articles provide more accurate analysis.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4 text-center">
+            <div
+              class="bg-gradient-primary text-white rounded-circle p-3 d-flex align-items-center justify-content-center mx-auto mb-4"
+              style="width: 70px; height: 70px"
+            >
+              <i class="fas fa-brain fa-2x"></i>
+            </div>
+            <h4 class="mb-3">Processing</h4>
+            <p class="text-muted">
+              Wait a few seconds while our Detector analyzes the text using
+              multiple machine learning models trained on Ghana news.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4 text-center">
+            <div
+              class="bg-gradient-primary text-white rounded-circle p-3 d-flex align-items-center justify-content-center mx-auto mb-4"
+              style="width: 70px; height: 70px"
+            >
+              <i class="fas fa-chart-pie fa-2x"></i>
+            </div>
+            <h4 class="mb-3">Results</h4>
+            <p class="text-muted">
+              Review the comprehensive analysis with ensemble prediction and
+              individual model insights for the Ghana news article.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tips Section -->
+<section class="py-5 bg-grid">
+  <div class="container py-5">
+    <div class="card card-gradient border-0 shadow-lg p-4">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="badge badge-outline mb-3">
+            <i class="fas fa-lightbulb me-2"></i>Pro Tips
+          </span>
+          <h3 class="mb-4">Get More Accurate Results for Ghana News</h3>
+          <ul class="mb-0">
+            <li class="mb-3">
+              Use complete news articles from Ghanaian sources rather than
+              headlines or short snippets
+            </li>
+            <li class="mb-3">
+              Include the original formatting, but remove any advertisements
+            </li>
+            <li class="mb-3">
+              Check multiple Ghanaian news sources if the confidence score is
+              below 90%
+            </li>
+            <li>
+              Consider the local Ghanaian context and specific topic when
+              interpreting results
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-4 d-none d-lg-block text-center">
+          <div class="position-relative">
+            <div
+              class="position-absolute w-100 h-100 bg-gradient-primary opacity-10 rounded-circle blur-3xl"
+            ></div>
+            <i class="fas fa-lightbulb fa-5x text-gradient mb-3"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const analysisForm = document.getElementById("analysisForm");
+    const newsText = document.getElementById("newsText");
+    const charCount = document.getElementById("charCount");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const loadingSpinner = document.getElementById("loadingSpinner");
+    const results = document.getElementById("results");
+    const errorMessage = document.getElementById("errorMessage");
+    const errorText = document.getElementById("errorText");
+
+    // Character counter
+    newsText.addEventListener("input", function () {
+      const count = this.value.length;
+      charCount.textContent = count;
+    });
+
+    // Form submission
+    analysisForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Basic validation
+      if (newsText.value.trim().length < 50) {
+        errorText.textContent =
+          "Please enter at least 50 characters for accurate analysis.";
+        errorMessage.style.display = "block";
+        results.style.display = "none";
+        return;
+      }
+
+      // Hide error message if previously shown
+      errorMessage.style.display = "none";
+
+      // Show loading spinner
+      loadingSpinner.style.display = "block";
+      results.style.display = "none";
+
+      // Send request to backend
+      fetch("/api/analyze", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ text: newsText.value.trim() }),
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          displayResults(data);
+          loadingSpinner.style.display = "none";
+          results.style.display = "block";
+        })
+        .catch((error) => {
+          loadingSpinner.style.display = "none";
+          errorText.textContent =
+            "An error occurred during analysis. Please try again later.";
+          errorMessage.style.display = "block";
+          console.error("Error:", error);
+        });
+    });
+
+    // Display results
+    function displayResults(data) {
+      const resultBadge = document.getElementById("resultBadge");
+      const prediction = document.getElementById("prediction");
+      const confidence = document.getElementById("confidence");
+      const realProb = document.getElementById("realProb");
+      const fakeProb = document.getElementById("fakeProb");
+      const realBar = document.getElementById("realBar");
+      const fakeBar = document.getElementById("fakeBar");
+      const individualModels = document.getElementById("individualModels");
+      const modelCards = document.getElementById("modelCards");
+
+      // Set prediction
+      if (data.prediction === "REAL") {
+        resultBadge.textContent = "REAL GHANA NEWS";
+        resultBadge.className = "result-badge real";
+        prediction.textContent = "Real Ghana News";
+      } else {
+        resultBadge.textContent = "FAKE GHANA NEWS";
+        resultBadge.className = "result-badge fake";
+        prediction.textContent = "Fake Ghana News";
+      }
+
+      // Set confidence
+      confidence.textContent = `${(data.confidence * 100).toFixed(2)}%`;
+
+      // Set probability bars
+      const realProbValue = data.probabilities.REAL * 100;
+      const fakeProbValue = data.probabilities.FAKE * 100;
+
+      realProb.textContent = `${realProbValue.toFixed(2)}%`;
+      fakeProb.textContent = `${fakeProbValue.toFixed(2)}%`;
+
+      // Animate progress bars
+      setTimeout(() => {
+        realBar.style.width = `${realProbValue}%`;
+        fakeBar.style.width = `${fakeProbValue}%`;
+      }, 100);
+
+      // Display individual model results if available
+      if (data.model_predictions) {
+        modelCards.innerHTML = "";
+
+        // Loop through model predictions
+        for (const [model, prediction] of Object.entries(
+          data.model_predictions
+        )) {
+          const modelName = model.replace("_", " ");
+          const isPredictionReal = prediction === "REAL";
+
+          // Create model card
+          const modelCard = document.createElement("div");
+          modelCard.className = "col-md-6 col-lg-3";
+          modelCard.innerHTML = `
+                        <div class="model-card card h-100">
+                            <div class="card-body p-3">
+                                <h6 class="mb-2">${modelName}</h6>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge ${
+                                      isPredictionReal
+                                        ? "bg-success"
+                                        : "bg-danger"
+                                    } me-2">
+                                        ${prediction}
+                                    </span>
+                                    <span class="text-muted small">
+                                        ${
+                                          isPredictionReal
+                                            ? "Verified"
+                                            : "Suspicious"
+                                        }
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+          modelCards.appendChild(modelCard);
+        }
+
+        individualModels.style.display = "block";
+      } else {
+        individualModels.style.display = "none";
+      }
+    }
+  });
+</script>
+{% endblock %}

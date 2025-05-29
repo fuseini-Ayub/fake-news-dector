@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="primary-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="success-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <linearGradient id="danger-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="light-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f5ff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.15" />
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="500" fill="white" />
+  <g opacity="0.05">
+    <path d="M0 0h40v40H0z" fill="none" />
+    <path d="M0 0h1v40H0z" fill="#f1f5f9" />
+    <path d="M0 0h40v1H0z" fill="#f1f5f9" />
+  </g>
+  
+  <!-- Process Flow -->
+  
+  <!-- Step 1: Text Input -->
+  <g transform="translate(50, 70)">
+    <rect width="160" height="120" rx="16" fill="url(#light-gradient)" filter="url(#shadow)" />
+    <circle cx="80" cy="40" r="25" fill="url(#primary-gradient)" />
+    <text x="80" y="48" font-family="Arial" font-size="20" fill="white" text-anchor="middle">1</text>
+    <text x="80" y="90" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">Text Input</text>
+    <text x="80" y="110" font-family="Arial" font-size="12" fill="#666" text-anchor="middle">News Article</text>
+  </g>
+  
+  <!-- Arrow 1 -->
+  <g transform="translate(220, 130)">
+    <path d="M0 0 L60 0" stroke="url(#primary-gradient)" stroke-width="3" stroke-linecap="round" />
+    <path d="M50 -10 L60 0 L50 10" fill="none" stroke="url(#primary-gradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  
+  <!-- Step 2: Feature Extraction -->
+  <g transform="translate(290, 70)">
+    <rect width="160" height="120" rx="16" fill="url(#light-gradient)" filter="url(#shadow)" />
+    <circle cx="80" cy="40" r="25" fill="url(#primary-gradient)" />
+    <text x="80" y="48" font-family="Arial" font-size="20" fill="white" text-anchor="middle">2</text>
+    <text x="80" y="90" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">Feature</text>
+    <text x="80" y="110" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">Extraction</text>
+  </g>
+  
+  <!-- Arrow 2 -->
+  <g transform="translate(460, 130)">
+    <path d="M0 0 L60 0" stroke="url(#primary-gradient)" stroke-width="3" stroke-linecap="round" />
+    <path d="M50 -10 L60 0 L50 10" fill="none" stroke="url(#primary-gradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  
+  <!-- Step 3: Multi-Model Analysis -->
+  <g transform="translate(530, 70)">
+    <rect width="160" height="120" rx="16" fill="url(#light-gradient)" filter="url(#shadow)" />
+    <circle cx="80" cy="40" r="25" fill="url(#primary-gradient)" />
+    <text x="80" y="48" font-family="Arial" font-size="20" fill="white" text-anchor="middle">3</text>
+    <text x="80" y="90" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">Multi-Model</text>
+    <text x="80" y="110" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">Analysis</text>
+  </g>
+  
+  <!-- Models -->
+  <g transform="translate(160, 240)">
+    <rect width="140" height="90" rx="12" fill="white" stroke="#e0e0e0" stroke-width="2" filter="url(#shadow)" />
+    <circle cx="40" cy="30" r="15" fill="url(#primary-gradient)" opacity="0.8" />
+    <text x="40" y="35" font-family="Arial" font-size="12" fill="white" text-anchor="middle">LR</text>
+    <text x="70" y="34" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Logistic</text>
+    <text x="70" y="50" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Regression</text>
+    <text x="70" y="70" font-family="Arial" font-size="12" fill="#666">Accuracy: 99.83%</text>
+  </g>
+  
+  <g transform="translate(310, 240)">
+    <rect width="140" height="90" rx="12" fill="white" stroke="#e0e0e0" stroke-width="2" filter="url(#shadow)" />
+    <circle cx="40" cy="30" r="15" fill="url(#success-gradient)" opacity="0.8" />
+    <text x="40" y="35" font-family="Arial" font-size="12" fill="white" text-anchor="middle">RF</text>
+    <text x="70" y="34" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Random</text>
+    <text x="70" y="50" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Forest</text>
+    <text x="70" y="70" font-family="Arial" font-size="12" fill="#666">Accuracy: 99.80%</text>
+  </g>
+  
+  <g transform="translate(460, 240)">
+    <rect width="140" height="90" rx="12" fill="white" stroke="#e0e0e0" stroke-width="2" filter="url(#shadow)" />
+    <circle cx="40" cy="30" r="15" fill="url(#danger-gradient)" opacity="0.8" />
+    <text x="40" y="35" font-family="Arial" font-size="12" fill="white" text-anchor="middle">NB</text>
+    <text x="70" y="34" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Naive</text>
+    <text x="70" y="50" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Bayes</text>
+    <text x="70" y="70" font-family="Arial" font-size="12" fill="#666">Accuracy: 96.97%</text>
+  </g>
+  
+  <g transform="translate(610, 240)">
+    <rect width="140" height="90" rx="12" fill="white" stroke="#e0e0e0" stroke-width="2" filter="url(#shadow)" />
+    <circle cx="40" cy="30" r="15" fill="#8b5cf6" opacity="0.8" />
+    <text x="40" y="35" font-family="Arial" font-size="12" fill="white" text-anchor="middle">GB</text>
+    <text x="70" y="34" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Gradient</text>
+    <text x="70" y="50" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Boosting</text>
+    <text x="70" y="70" font-family="Arial" font-size="12" fill="#666">Accuracy: 99.88%</text>
+  </g>
+  
+  <!-- Arrows from models to step 4 -->
+  <g>
+    <path d="M230 240 L310 190" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5,5" />
+    <path d="M380 240 L380 190" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5,5" />
+    <path d="M530 240 L450 190" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5,5" />
+    <path d="M680 240 L610 190" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5,5" />
+  </g>
+  
+  <!-- Arrow 3 -->
+  <g transform="translate(610, 130)">
+    <path d="M0 0 C40 0 40 150 0 150" stroke="url(#primary-gradient)" stroke-width="3" stroke-linecap="round" />
+    <path d="M-10 140 L0 150 L10 140" fill="none" stroke="url(#primary-gradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  
+  <!-- Step 4: Ensemble Decision -->
+  <g transform="translate(290, 360)">
+    <rect width="330" height="120" rx="16" fill="url(#light-gradient)" filter="url(#shadow)" />
+    <circle cx="50" cy="60" r="25" fill="url(#primary-gradient)" />
+    <text x="50" y="68" font-family="Arial" font-size="20" fill="white" text-anchor="middle">4</text>
+    <text x="185" y="50" font-family="Arial" font-size="20" font-weight="bold" fill="#333" text-anchor="middle">Ensemble Decision</text>
+    <text x="185" y="80" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Combined Model Accuracy: 99.93%</text>
+    
+    <g transform="translate(270, 60)">
+      <rect x="-50" y="-20" width="100" height="40" rx="20" fill="url(#success-gradient)" />
+      <text x="0" y="5" font-family="Arial" font-size="16" font-weight="bold" fill="white" text-anchor="middle">REAL NEWS</text>
+    </g>
+    
+    <g transform="translate(110, 60)" opacity="0.3">
+      <rect x="-50" y="-20" width="100" height="40" rx="20" fill="url(#danger-gradient)" />
+      <text x="0" y="5" font-family="Arial" font-size="16" font-weight="bold" fill="white" text-anchor="middle">FAKE NEWS</text>
+    </g>
+  </g>
+</svg> 

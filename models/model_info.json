@@ -1,0 +1,17 @@
+{
+  "test_accuracy": 99.93,
+  "cv_accuracy": 99.12,
+  "cv_std": 0.07,
+  "individual_accuracies": {
+    "lr": 99.83,
+    "rf": 99.8,
+    "nb": 96.97,
+    "gb": 99.88
+  },
+  "total_articles": 34534,
+  "true_articles": 16638,
+  "fake_articles": 17896,
+  "training_date": "2025-05-29 07:21:55",
+  "model_type": "Custom Ensemble (LR + RF + NB + GB)",
+  "features": "TF-IDF + Char N-grams + Linguistic Features"
+}

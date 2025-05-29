@@ -1,0 +1,324 @@
+{% extends "layout.html" %} {% set active_page = "home" %} {% block title
+%}Home{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-6">
+        <div class="hero-content fade-in-up">
+          <div class="mb-4">
+            <span class="badge badge-gradient">
+              <i class="fas fa-shield-alt me-2"></i>Ghana-Focused AI Detection
+            </span>
+          </div>
+          <h1 class="hero-title mb-4">
+            Combat <span class="text-gradient">Fake News</span> in Ghana
+          </h1>
+          <p class="hero-description">
+            Our cutting-edge ensemble machine learning model analyzes Ghanaian
+            news articles using multiple algorithms to determine their
+            authenticity with maximum accuracy. Help fight misinformation in
+            Ghana's media landscape.
+          </p>
+          <div class="d-flex flex-column flex-md-row gap-3 mb-4">
+            <a href="/analyze" class="btn btn-primary">
+              <i class="fas fa-search me-2"></i>Analyze Ghana News
+            </a>
+            <a href="/about" class="btn btn-outline-primary">
+              <i class="fas fa-info-circle me-2"></i>Learn More
+            </a>
+          </div>
+          <div class="row mt-5">
+            <div class="col-md-4 text-center">
+              <div class="metric-value">
+                {{ model_info.get('cv_accuracy', model_info.get('accuracy',
+                'N/A')) }}%
+              </div>
+              <p class="text-muted">CV Accuracy</p>
+            </div>
+            <div class="col-md-4 text-center">
+              <div class="metric-value">
+                {{ "{:,}".format(model_info.get('total_articles', 0)) }}
+              </div>
+              <p class="text-muted">Ghana News Articles</p>
+            </div>
+            <div class="col-md-4 text-center">
+              <div class="metric-value">4</div>
+              <p class="text-muted">AI Models</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="position-relative">
+          <div
+            class="position-absolute w-100 h-100 bg-gradient-primary opacity-10 rounded-circle blur-3xl animate-pulse"
+          ></div>
+          <div
+            class="card card-gradient p-4 rounded-4 shadow-lg mb-4 animate-float"
+          >
+            <div class="d-flex align-items-center">
+              <div class="feature-icon me-4" style="width: 50px; height: 50px">
+                <i class="fas fa-brain"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Ensemble Learning</h5>
+                <p class="text-muted mb-0">4 AI models working together</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="card card-gradient p-4 rounded-4 shadow-lg mb-4 ms-5 animate-float"
+            style="animation-delay: 0.5s"
+          >
+            <div class="d-flex align-items-center">
+              <div
+                class="feature-icon me-4"
+                style="
+                  width: 50px;
+                  height: 50px;
+                  background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+                "
+              >
+                <i class="fas fa-shield-check"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">99.12% Accuracy</h5>
+                <p class="text-muted mb-0">Cross-validated performance</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="card card-gradient p-4 rounded-4 shadow-lg ms-2 animate-float"
+            style="animation-delay: 1s"
+          >
+            <div class="d-flex align-items-center">
+              <div
+                class="feature-icon me-4"
+                style="
+                  width: 50px;
+                  height: 50px;
+                  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+                "
+              >
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Ghana-Focused</h5>
+                <p class="text-muted mb-0">Tailored for Ghanaian news</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-grid">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <span class="badge badge-gradient mb-3">
+        <i class="fas fa-star me-2"></i>Key Features
+      </span>
+      <h2 class="display-5 fw-bold mb-3">Advanced AI Technology</h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px">
+        Our fake news detection system combines multiple state-of-the-art
+        algorithms to provide the most accurate analysis of Ghanaian news
+        content.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-gradient h-100 feature-card">
+          <div class="card-body p-4">
+            <div class="feature-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h4 class="mb-3">Ensemble Learning</h4>
+            <p class="text-muted">
+              Combines predictions from multiple models including Logistic
+              Regression, Random Forest, Naive Bayes, and Gradient Boosting.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-gradient h-100 feature-card">
+          <div class="card-body p-4">
+            <div
+              class="feature-icon"
+              style="
+                background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+              "
+            >
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <h4 class="mb-3">Ghana-Specific Analysis</h4>
+            <p class="text-muted">
+              Advanced feature engineering tailored for Ghanaian news sources,
+              local context, and language patterns.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-gradient h-100 feature-card">
+          <div class="card-body p-4">
+            <div
+              class="feature-icon"
+              style="
+                background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+              "
+            >
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <h4 class="mb-3">Verified Accuracy</h4>
+            <p class="text-muted">
+              Performance validated using 5-fold cross-validation with Ghanaian
+              news datasets for reliable and consistent predictions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-gradient h-100 feature-card">
+          <div class="card-body p-4">
+            <div
+              class="feature-icon"
+              style="
+                background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+              "
+            >
+              <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <h4 class="mb-3">Real-time Results</h4>
+            <p class="text-muted">
+              Get instant analysis of Ghanaian news with detailed breakdown of
+              each model's individual prediction.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <span class="badge badge-gradient mb-3">
+        <i class="fas fa-cogs me-2"></i>Process
+      </span>
+      <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px">
+        Our Ghana news detection system uses a sophisticated multi-step process
+        to analyze news content from Ghanaian sources.
+      </p>
+    </div>
+
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <div class="position-relative">
+          <div
+            class="position-absolute w-100 h-100 bg-gradient-primary opacity-10 rounded-4 blur-3xl"
+          ></div>
+          <img
+            src="{{ url_for('static', filename='../static/img/process.svg') }}"
+            alt="Process Flow"
+            class="img-fluid rounded-4 shadow-lg"
+          />
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card card-gradient border-0 shadow-lg">
+          <div class="card-body p-4">
+            <div class="d-flex mb-4">
+              <div
+                class="bg-gradient-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center"
+                style="width: 50px; height: 50px"
+              >
+                1
+              </div>
+              <div>
+                <h4>Text Input</h4>
+                <p class="text-muted mb-0">
+                  Paste any Ghanaian news article text for analysis
+                </p>
+              </div>
+            </div>
+
+            <div class="d-flex mb-4">
+              <div
+                class="bg-gradient-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center"
+                style="width: 50px; height: 50px"
+              >
+                2
+              </div>
+              <div>
+                <h4>Feature Extraction</h4>
+                <p class="text-muted mb-0">
+                  AI analyzes text patterns, linguistic features, and
+                  Ghana-specific content signals
+                </p>
+              </div>
+            </div>
+
+            <div class="d-flex mb-4">
+              <div
+                class="bg-gradient-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center"
+                style="width: 50px; height: 50px"
+              >
+                3
+              </div>
+              <div>
+                <h4>Multi-model Analysis</h4>
+                <p class="text-muted mb-0">
+                  Four different AI algorithms analyze the text independently
+                </p>
+              </div>
+            </div>
+
+            <div class="d-flex">
+              <div
+                class="bg-gradient-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center"
+                style="width: 50px; height: 50px"
+              >
+                4
+              </div>
+              <div>
+                <h4>Ensemble Decision</h4>
+                <p class="text-muted mb-0">
+                  Results are combined for maximum accuracy and confidence score
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-gradient-primary text-white">
+  <div class="container py-5 text-center">
+    <h2 class="display-5 fw-bold mb-4">Ready to Verify Ghana News?</h2>
+    <p class="lead mb-5 mx-auto" style="max-width: 700px">
+      Try our advanced fake news detection tool now and contribute to a more
+      informed Ghanaian society.
+    </p>
+    <a href="/analyze" class="btn btn-light btn-lg px-5">
+      <i class="fas fa-search me-2"></i>Analyze Ghana News Now
+    </a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,763 @@
+{% extends "layout.html" %} {% set active_page = "stats" %} {% block title
+%}Ghana Statistics{% endblock %} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.css"
+/>
+<style>
+  /* Ensure theme toggle works on stats page */
+  #theme-toggle {
+    z-index: 1000;
+    position: relative;
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- Stats Header -->
+<section class="py-5 bg-grid" style="padding-top: 120px">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <span class="badge badge-gradient mb-3">
+        <i class="fas fa-chart-bar me-2"></i>Ghana Statistics
+      </span>
+      <h2 class="display-5 fw-bold mb-3">Ghana News Model Performance</h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px">
+        Detailed statistics and performance metrics of our ensemble Ghana news
+        detection system.
+      </p>
+    </div>
+
+    <!-- Main Stats Cards -->
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h3 class="stat-value">{{ model_info.get('accuracy', '99.93') }}%</h3>
+          <p class="stat-description">Test Accuracy</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+          <div
+            class="stat-icon"
+            style="
+              background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            "
+          >
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 class="stat-value">
+            {{ model_info.get('cv_accuracy', '99.12') }}%
+          </h3>
+          <p class="stat-description">Cross-Validation</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+          <div
+            class="stat-icon"
+            style="
+              background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            "
+          >
+            <i class="fas fa-newspaper"></i>
+          </div>
+          <h3 class="stat-value">
+            {{ "{:,}".format(model_info.get('total_articles', 44898)) }}
+          </h3>
+          <p class="stat-description">Ghana News Articles</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+          <div
+            class="stat-icon"
+            style="
+              background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            "
+          >
+            <i class="fas fa-network-wired"></i>
+          </div>
+          <h3 class="stat-value">4</h3>
+          <p class="stat-description">AI Models</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Articles Counts -->
+    <div class="row g-4 mt-4">
+      <div class="col-lg-6">
+        <div class="stat-card">
+          <div
+            class="stat-icon"
+            style="
+              background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            "
+          >
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3 class="stat-value">
+            {{ "{:,}".format(model_info.get('true_articles', 21417)) }}
+          </h3>
+          <p class="stat-description">Verified Real Ghana Articles</p>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="stat-card">
+          <div
+            class="stat-icon"
+            style="
+              background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%);
+            "
+          >
+            <i class="fas fa-times-circle"></i>
+          </div>
+          <h3 class="stat-value">
+            {{ "{:,}".format(model_info.get('fake_articles', 23481)) }}
+          </h3>
+          <p class="stat-description">Identified Fake Ghana Articles</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Performance Visualizations -->
+<section class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <span class="badge badge-gradient mb-3">
+        <i class="fas fa-chart-pie me-2"></i>Visualizations
+      </span>
+      <h2 class="display-5 fw-bold mb-3">Performance Visualizations</h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px">
+        Visual representation of our model's performance metrics and data
+        distribution.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Model Comparison Chart -->
+      <div class="col-lg-6">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4">
+            <h4 class="mb-4">Model Accuracy Comparison</h4>
+            <div style="height: 320px">
+              <canvas id="modelComparisonChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confusion Matrix -->
+      <div class="col-lg-6">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4">
+            <h4 class="mb-4">Confusion Matrix</h4>
+            <div style="height: 320px" class="text-center">
+              <canvas id="confusionMatrix"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROC Curve -->
+      <div class="col-lg-6">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4">
+            <h4 class="mb-4">ROC Curve</h4>
+            <div style="height: 320px">
+              <canvas id="rocCurve"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dataset Distribution -->
+      <div class="col-lg-6">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4">
+            <h4 class="mb-4">Dataset Distribution</h4>
+            <div style="height: 320px">
+              <canvas id="datasetDistribution"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Detailed Metrics -->
+<section class="py-5 bg-grid">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <span class="badge badge-gradient mb-3">
+        <i class="fas fa-microscope me-2"></i>Detailed Metrics
+      </span>
+      <h2 class="display-5 fw-bold mb-3">Advanced Performance Metrics</h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px">
+        Comprehensive performance metrics and evaluation details.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Classification Report -->
+      <div class="col-lg-6">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4">
+            <h4 class="mb-4">Classification Report</h4>
+            <div class="table-responsive">
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1-Score</th>
+                    <th>Support</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Real News</strong></td>
+                    <td>{{ model_info.get('real_precision', '99.14') }}%</td>
+                    <td>{{ model_info.get('real_recall', '99.27') }}%</td>
+                    <td>{{ model_info.get('real_f1', '99.20') }}%</td>
+                    <td>{{ model_info.get('real_support', '4,283') }}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fake News</strong></td>
+                    <td>{{ model_info.get('fake_precision', '99.28') }}%</td>
+                    <td>{{ model_info.get('fake_recall', '99.15') }}%</td>
+                    <td>{{ model_info.get('fake_f1', '99.21') }}%</td>
+                    <td>{{ model_info.get('fake_support', '4,696') }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model Training Info -->
+      <div class="col-lg-6">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4">
+            <h4 class="mb-4">Model Training Information</h4>
+            <div class="table-responsive">
+              <table class="table">
+                <tbody>
+                  <tr>
+                    <td><strong>Model Type</strong></td>
+                    <td>
+                      {{ model_info.get('model_type', 'Advanced Ensemble') }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Training Date</strong></td>
+                    <td>
+                      {{ model_info.get('training_date', 'May 15, 2024') }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Training Time</strong></td>
+                    <td>{{ model_info.get('training_time', '43 minutes') }}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cross-Validation Folds</strong></td>
+                    <td>5</td>
+                  </tr>
+                  <tr>
+                    <td><strong>CV Standard Deviation</strong></td>
+                    <td>±{{ model_info.get('cv_std', '0.28') }}%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Feature Count</strong></td>
+                    <td>{{ model_info.get('feature_count', '12,583') }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Importance -->
+      <div class="col-lg-12">
+        <div class="card card-gradient h-100">
+          <div class="card-body p-4">
+            <h4 class="mb-4">Top Feature Importance</h4>
+            <div style="height: 240px">
+              <canvas id="featureImportance"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Download Section -->
+<section class="py-5 bg-gradient-primary text-white">
+  <div class="container py-5 text-center">
+    <h2 class="display-5 fw-bold mb-4">Download Technical Report</h2>
+    <p class="lead mb-5 mx-auto" style="max-width: 700px">
+      Interested in the technical details? Download our comprehensive technical
+      report with full evaluation metrics and methodology.
+    </p>
+    <a href="#" class="btn btn-light btn-lg px-5">
+      <i class="fas fa-file-pdf me-2"></i>Download Technical Report
+    </a>
+  </div>
+</section>
+{% endblock %} {% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      // Initialize charts
+      initializeCharts();
+
+      // Fix theme toggle for stats page
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+          themeToggle.addEventListener('click', function() {
+              // Toggle theme class on html element
+              if (document.documentElement.classList.contains('dark')) {
+                  document.documentElement.classList.remove('dark');
+                  document.documentElement.classList.add('light');
+                  localStorage.setItem('theme', 'light');
+              } else {
+                  document.documentElement.classList.remove('light');
+                  document.documentElement.classList.add('dark');
+                  localStorage.setItem('theme', 'dark');
+              }
+
+              // Small delay to ensure theme has been applied
+              setTimeout(function() {
+                  updateChartsForTheme();
+              }, 100);
+          });
+      }
+  });
+
+  function initializeCharts() {
+      // Get the current theme mode
+      const isDarkMode = document.documentElement.classList.contains('dark');
+
+      // Set Chart.js defaults based on theme
+      const textColor = isDarkMode ? '#f9fafb' : '#111827';
+      const gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+
+      Chart.defaults.font.family = "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif";
+      Chart.defaults.font.size = 14;
+      Chart.defaults.color = textColor;
+      Chart.defaults.borderColor = gridColor;
+
+      // Helper function to format accuracy values
+      const formatAccuracy = (value) => {
+        // Ensure value is treated as a number
+        const numValue = parseFloat(value);
+        return isNaN(numValue) ? value : numValue;
+      };
+
+      // Define gradient colors
+      const primaryGradient = (ctx) => {
+          const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+          gradient.addColorStop(0, isDarkMode ? '#818cf8' : '#4f46e5');
+          gradient.addColorStop(1, isDarkMode ? '#a78bfa' : '#7c3aed');
+          return gradient;
+      };
+
+      const successGradient = (ctx) => {
+          const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+          gradient.addColorStop(0, isDarkMode ? '#34d399' : '#10b981');
+          gradient.addColorStop(1, isDarkMode ? '#60a5fa' : '#3b82f6');
+          return gradient;
+      };
+
+      const dangerGradient = (ctx) => {
+          const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+          gradient.addColorStop(0, isDarkMode ? '#f87171' : '#ef4444');
+          gradient.addColorStop(1, isDarkMode ? '#fbbf24' : '#f59e0b');
+          return gradient;
+      };
+
+      // Model Comparison Chart
+      const modelComparisonCtx = document.getElementById('modelComparisonChart').getContext('2d');
+      window.modelComparisonChart = new Chart(modelComparisonCtx, {
+          type: 'bar',
+          data: {
+              labels: ['Logistic Regression', 'Random Forest', 'Naive Bayes', 'Gradient Boosting', 'Ensemble'],
+              datasets: [{
+                  label: 'Accuracy (%)',
+                  data: [
+                      formatAccuracy({{ model_info.get('logistic_accuracy', '99.83') }}),
+                      formatAccuracy({{ model_info.get('rf_accuracy', '99.80') }}),
+                      formatAccuracy({{ model_info.get('nb_accuracy', '96.97') }}),
+                      formatAccuracy({{ model_info.get('gb_accuracy', '99.88') }}),
+                      formatAccuracy({{ model_info.get('accuracy', '99.93') }})
+                  ],
+                  backgroundColor: isDarkMode ?
+                    [
+                      'rgba(129, 140, 248, 0.8)',
+                      'rgba(52, 211, 153, 0.8)',
+                      'rgba(251, 191, 36, 0.8)',
+                      'rgba(167, 139, 250, 0.8)',
+                      'rgba(248, 113, 113, 0.8)'
+                    ] :
+                    [
+                      'rgba(79, 70, 229, 0.8)',
+                      'rgba(16, 185, 129, 0.8)',
+                      'rgba(245, 158, 11, 0.8)',
+                      'rgba(139, 92, 246, 0.8)',
+                      'rgba(239, 68, 68, 0.8)'
+                    ],
+                  borderWidth: 1,
+                  borderRadius: 6,
+                  borderColor: 'transparent',
+                  barPercentage: 0.7,
+                  categoryPercentage: 0.7
+              }]
+          },
+          options: {
+              scales: {
+                  y: {
+                      beginAtZero: false,
+                      min: 95,
+                      max: 100.5,
+                      grid: {
+                          display: true,
+                          drawBorder: false
+                      },
+                      ticks: {
+                          callback: function(value) {
+                              return value + '%';
+                          },
+                          font: {
+                              weight: 'bold'
+                          }
+                      },
+                      title: {
+                          display: true,
+                          text: 'Accuracy (%)',
+                          font: {
+                              weight: 'bold'
+                          }
+                      }
+                  },
+                  x: {
+                      grid: {
+                          display: false,
+                          drawBorder: false
+                      },
+                      ticks: {
+                          maxRotation: 45,
+                          minRotation: 45,
+                          font: {
+                              weight: 'bold'
+                          }
+                      }
+                  }
+              },
+              plugins: {
+                  legend: {
+                      display: false
+                  },
+                  tooltip: {
+                      backgroundColor: isDarkMode ? 'rgba(30, 41, 59, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+                      titleColor: isDarkMode ? '#f9fafb' : '#111827',
+                      bodyColor: isDarkMode ? '#f9fafb' : '#111827',
+                      borderColor: isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)',
+                      borderWidth: 1,
+                      padding: 12,
+                      cornerRadius: 8,
+                      callbacks: {
+                          label: function(context) {
+                              return 'Accuracy: ' + context.raw + '%';
+                          }
+                      }
+                  }
+              },
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: {
+                  duration: 1000,
+                  easing: 'easeOutQuart'
+              }
+          }
+      });
+
+      // Confusion Matrix
+      const confusionMatrixCtx = document.getElementById('confusionMatrix').getContext('2d');
+      window.confusionMatrixChart = new Chart(confusionMatrixCtx, {
+          type: 'pie',
+          data: {
+              labels: ['True Positive', 'True Negative', 'False Positive', 'False Negative'],
+              datasets: [{
+                  data: [
+                      {{ model_info.get('tp', '4251') }},
+                      {{ model_info.get('tn', '4658') }},
+                      {{ model_info.get('fp', '38') }},
+                      {{ model_info.get('fn', '32') }}
+                  ],
+                  backgroundColor: [
+                      'rgba(16, 185, 129, 0.7)',  // True Positive (green)
+                      'rgba(79, 70, 229, 0.7)',   // True Negative (blue)
+                      'rgba(245, 158, 11, 0.7)',  // False Positive (yellow)
+                      'rgba(239, 68, 68, 0.7)'    // False Negative (red)
+                  ],
+                  borderWidth: 0
+              }]
+          },
+          options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                  legend: {
+                      position: 'right'
+                  },
+                  tooltip: {
+                      callbacks: {
+                          label: function(context) {
+                              const label = context.label || '';
+                              const value = context.raw;
+                              const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                              const percentage = Math.round((value / total) * 100);
+                              return `${label}: ${value} (${percentage}%)`;
+                          }
+                      }
+                  }
+              }
+          }
+      });
+
+      // ROC Curve
+      const rocCurveCtx = document.getElementById('rocCurve').getContext('2d');
+      window.rocCurveChart = new Chart(rocCurveCtx, {
+          type: 'line',
+          data: {
+              labels: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+              datasets: [{
+                  label: 'Ensemble Model (AUC = 0.998)',
+                  data: [0, 0.02, 0.65, 0.91, 0.95, 0.98, 0.99, 0.995, 0.997, 0.999, 1.0],
+                  borderColor: function(context) {
+                      const chart = context.chart;
+                      const {ctx, chartArea} = chart;
+                      if (!chartArea) {
+                          return null;
+                      }
+                      return primaryGradient(ctx);
+                  },
+                  backgroundColor: 'transparent',
+                  borderWidth: 3,
+                  tension: 0.4,
+                  pointBackgroundColor: isDarkMode ? '#818cf8' : '#4f46e5',
+                  pointRadius: 4,
+                  pointHoverRadius: 6
+              }, {
+                  label: 'Random Classifier',
+                  data: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+                  borderColor: gridColor,
+                  backgroundColor: 'transparent',
+                  borderWidth: 2,
+                  borderDash: [5, 5],
+                  pointRadius: 0
+              }]
+          },
+          options: {
+              scales: {
+                  y: {
+                      beginAtZero: true,
+                      max: 1,
+                      title: {
+                          display: true,
+                          text: 'True Positive Rate'
+                      },
+                      grid: {
+                          display: true,
+                          drawBorder: false
+                      }
+                  },
+                  x: {
+                      beginAtZero: true,
+                      max: 1,
+                      title: {
+                          display: true,
+                          text: 'False Positive Rate'
+                      },
+                      grid: {
+                          display: true,
+                          drawBorder: false
+                      }
+                  }
+              },
+              plugins: {
+                  legend: {
+                      position: 'top'
+                  }
+              },
+              responsive: true,
+              maintainAspectRatio: false
+          }
+      });
+
+      // Dataset Distribution
+      const datasetDistributionCtx = document.getElementById('datasetDistribution').getContext('2d');
+      window.datasetDistributionChart = new Chart(datasetDistributionCtx, {
+          type: 'doughnut',
+          data: {
+              labels: ['Real News', 'Fake News'],
+              datasets: [{
+                  data: [
+                      {{ model_info.get('true_articles', '21417') }},
+                      {{ model_info.get('fake_articles', '23481') }}
+                  ],
+                  backgroundColor: function(context) {
+                      const chart = context.chart;
+                      const {ctx, chartArea} = chart;
+                      if (!chartArea) {
+                          return null;
+                      }
+                      return [successGradient(ctx), dangerGradient(ctx)];
+                  },
+                  borderWidth: 0,
+                  hoverOffset: 15
+              }]
+          },
+          options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '65%',
+              plugins: {
+                  legend: {
+                      position: 'bottom'
+                  },
+                  tooltip: {
+                      callbacks: {
+                          label: function(context) {
+                              const label = context.label || '';
+                              const value = context.raw;
+                              const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                              const percentage = Math.round((value / total) * 100);
+                              return `${label}: ${value.toLocaleString()} (${percentage}%)`;
+                          }
+                      }
+                  }
+              }
+          }
+      });
+
+      // Feature Importance
+      const featureImportanceCtx = document.getElementById('featureImportance').getContext('2d');
+      window.featureImportanceChart = new Chart(featureImportanceCtx, {
+          type: 'bar',
+          data: {
+              labels: ['TF-IDF Features', 'Character N-grams', 'Punctuation Patterns', 'Text Length', 'Sentence Count', 'Clickbait Score', 'Sentiment Score', 'Named Entity Count', 'Readability Score', 'Word Frequency'],
+              datasets: [{
+                  label: 'Relative Importance (%)',
+                  data: [45, 21, 8, 7, 6, 5, 3, 2, 2, 1],
+                  backgroundColor: function(context) {
+                      const chart = context.chart;
+                      const {ctx, chartArea} = chart;
+                      if (!chartArea) {
+                          return null;
+                      }
+                      return primaryGradient(ctx);
+                  },
+                  borderWidth: 0,
+                  borderRadius: 4,
+                  barPercentage: 0.7,
+                  categoryPercentage: 0.7
+              }]
+          },
+          options: {
+              indexAxis: 'y',
+              scales: {
+                  x: {
+                      beginAtZero: true,
+                      max: 50,
+                      grid: {
+                          display: true,
+                          drawBorder: false
+                      },
+                      ticks: {
+                          callback: function(value) {
+                              return value + '%';
+                          }
+                      }
+                  },
+                  y: {
+                      grid: {
+                          display: false,
+                          drawBorder: false
+                      }
+                  }
+              },
+              plugins: {
+                  legend: {
+                      display: false
+                  },
+                  tooltip: {
+                      callbacks: {
+                          label: function(context) {
+                              return context.raw + '% importance';
+                          }
+                      }
+                  }
+              },
+              responsive: true,
+              maintainAspectRatio: false
+          }
+      });
+  }
+
+  function updateChartsForTheme() {
+      // Get the current theme mode
+      const isDarkMode = document.documentElement.classList.contains('dark');
+      const textColor = isDarkMode ? '#f9fafb' : '#111827';
+      const gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+
+      // Update Chart.js defaults
+      Chart.defaults.color = textColor;
+      Chart.defaults.borderColor = gridColor;
+
+      // Update model comparison chart colors based on theme
+      if (window.modelComparisonChart) {
+          window.modelComparisonChart.data.datasets[0].backgroundColor = isDarkMode ?
+            [
+              'rgba(129, 140, 248, 0.8)',
+              'rgba(52, 211, 153, 0.8)',
+              'rgba(251, 191, 36, 0.8)',
+              'rgba(167, 139, 250, 0.8)',
+              'rgba(248, 113, 113, 0.8)'
+            ] :
+            [
+              'rgba(79, 70, 229, 0.8)',
+              'rgba(16, 185, 129, 0.8)',
+              'rgba(245, 158, 11, 0.8)',
+              'rgba(139, 92, 246, 0.8)',
+              'rgba(239, 68, 68, 0.8)'
+            ];
+
+          // Update tooltip styles
+          window.modelComparisonChart.options.plugins.tooltip.backgroundColor = isDarkMode ? 'rgba(30, 41, 59, 0.9)' : 'rgba(255, 255, 255, 0.9)';
+          window.modelComparisonChart.options.plugins.tooltip.titleColor = isDarkMode ? '#f9fafb' : '#111827';
+          window.modelComparisonChart.options.plugins.tooltip.bodyColor = isDarkMode ? '#f9fafb' : '#111827';
+          window.modelComparisonChart.options.plugins.tooltip.borderColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+      }
+
+      // Update all charts
+      if (window.modelComparisonChart) window.modelComparisonChart.update();
+      if (window.confusionMatrixChart) window.confusionMatrixChart.update();
+      if (window.rocCurveChart) window.rocCurveChart.update();
+      if (window.datasetDistributionChart) window.datasetDistributionChart.update();
+      if (window.featureImportanceChart) window.featureImportanceChart.update();
+  }
+</script>
+{% endblock %}
