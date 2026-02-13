@@ -62,7 +62,17 @@
             <div class="result-card">
               <div class="result-header">
                 <h4 class="mb-0">Ghana News Analysis Results</h4>
-                <span class="result-badge" id="resultBadge"></span>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="result-badge" id="resultBadge"></span>
+                  <button 
+                    type="button" 
+                    class="btn btn-outline-primary btn-sm" 
+                    id="exportPdfBtn"
+                    title="Export Analysis Report as PDF"
+                  >
+                    <i class="fas fa-file-pdf me-1"></i>Export PDF
+                  </button>
+                </div>
               </div>
 
               <div class="result-body">
@@ -282,6 +292,11 @@
     const results = document.getElementById("results");
     const errorMessage = document.getElementById("errorMessage");
     const errorText = document.getElementById("errorText");
+    const exportPdfBtn = document.getElementById("exportPdfBtn");
+
+    // Store analysis data for PDF export
+    let currentAnalysisData = null;
+    let currentNewsText = null;
 
     // Character counter
     newsText.addEventListener("input", function () {
@@ -337,8 +352,72 @@
         });
     });
 
+    // PDF Export functionality
+    exportPdfBtn.addEventListener("click", function() {
+      if (!currentAnalysisData || !currentNewsText) {
+        showError("No analysis data available for export. Please analyze a news article first.");
+        return;
+      }
+
+      // Show loading state
+      const originalText = exportPdfBtn.innerHTML;
+      exportPdfBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Generating PDF...';
+      exportPdfBtn.disabled = true;
+
+      // Prepare data for PDF export
+      const exportData = {
+        analysis_data: currentAnalysisData,
+        news_text: currentNewsText
+      };
+
+      // Send request to generate PDF
+      fetch("/api/export-pdf", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(exportData),
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("PDF generation failed");
+          }
+          return response.blob();
+        })
+        .then((blob) => {
+          // Create download link
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.style.display = "none";
+          a.href = url;
+          
+          // Generate filename with timestamp
+          const timestamp = new Date().toISOString().slice(0, 19).replace(/[:-]/g, "");
+          a.download = `ghana_news_analysis_${timestamp}.pdf`;
+          
+          // Trigger download
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(url);
+          document.body.removeChild(a);
+        })
+        .catch((error) => {
+          console.error("PDF export error:", error);
+          showError("Failed to generate PDF report. Please try again.");
+        })
+        .finally(() => {
+          // Reset button state
+          exportPdfBtn.innerHTML = originalText;
+          exportPdfBtn.disabled = false;
+        });
+    });
+
     // Display results
     function displayResults(data) {
+      // Store data for PDF export
+      currentAnalysisData = data;
+      currentNewsText = newsText.value.trim();
+
       const resultBadge = document.getElementById("resultBadge");
       const prediction = document.getElementById("prediction");
       const confidence = document.getElementById("confidence");

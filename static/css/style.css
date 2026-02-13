@@ -920,3 +920,106 @@ footer {
 .dark textarea::placeholder {
   color: #9ca3af !important;
 }
+
+/* PDF Export Button Styling */
+#exportPdfBtn {
+  transition: all 0.3s ease;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  background: transparent;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#exportPdfBtn:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+#exportPdfBtn:active {
+  transform: translateY(0);
+}
+
+#exportPdfBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#exportPdfBtn i {
+  font-size: 0.875rem;
+}
+
+/* Light mode PDF button styling */
+.light #exportPdfBtn {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: rgba(79, 70, 229, 0.08);
+  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.1);
+}
+
+.light #exportPdfBtn:hover {
+  background: var(--primary-color);
+  color: white;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  border-color: var(--primary-color);
+}
+
+/* Dark mode PDF button styling */
+.dark #exportPdfBtn {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: rgba(129, 140, 248, 0.1);
+  box-shadow: 0 2px 4px rgba(129, 140, 248, 0.1);
+}
+
+.dark #exportPdfBtn:hover {
+  background: var(--primary-color);
+  color: var(--dark-color);
+  box-shadow: 0 4px 12px rgba(129, 140, 248, 0.25);
+}
+
+/* Result header styling improvements */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.result-header h4 {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}
+
+.result-header .d-flex {
+  flex-shrink: 0;
+}
+
+/* Responsive adjustments for result header */
+@media (max-width: 768px) {
+  .result-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .result-header .d-flex {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  #exportPdfBtn {
+    flex: 1;
+    justify-content: center;
+  }
+}
